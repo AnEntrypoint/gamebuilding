@@ -4,6 +4,8 @@
 
 Checked by reading code, tests and CI. Numbers are the repository's own records, mostly desktop and laptop GPUs, not phones.
 
+Porting an existing Spawn game is not covered here: the only porting guide is [AnEntrypoint/sport](https://anentrypoint.github.io/sport/).
+
 ## Start
 
 Needs Node (CI uses 24), `tar`, network for the prebuilt engine and a WebGPU browser. Run from the checkout:
@@ -68,7 +70,7 @@ Read the exports in `web/spawn6/builtin/` and `docs/SPAWN_CAPABILITIES.md` for n
 - `ctx.sleep()` anything idle, and set `sim.js` cadence as slow as the rule allows.
 - Scatter repeats instead of placing each; use mods for optional systems.
 - Ship your own `.glb`, pictures and sounds as files in the folder and name each by its exact path in a string; a `.glb` must hold its own data. `/cdn/` names come from Spawn's public store, and `--offline` without a cache gives flat stand-ins: never judge the look from those.
-- Test on an integrated GPU: eight converted games ran at 34 to 60 pictures a second on one, first picture after 1.2 to 13.6 s (`docs/SPAWN_SPEED.md`).
+- Test on an integrated GPU: eight games ran at 34 to 60 pictures a second on one, first picture after 1.2 to 13.6 s (`docs/SPAWN_SPEED.md`).
 
 ### The second folder format
 
