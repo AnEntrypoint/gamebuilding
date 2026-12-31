@@ -1,27 +1,41 @@
 # gamebuilding
 
-A compact skill that teaches an AI agent to build better games: scope the request, prove it by playing, and make it look, read and run well.
+One skill that teaches an AI agent to build better games on any engine: scope the request, prove it by playing, and make it look, read and run well.
 
-Start at **[SKILL.md](SKILL.md)**.
+Start at **[SKILL.md](SKILL.md)**. Engine guides, read only when that engine is in use: **[Spawn](references/spawn.md)** and **[AnEntrypoint Bevy](references/bevy.md)**.
 
-| Reference | For |
+## Install in Claude Code
+
+```
+/plugin marketplace add AnEntrypoint/gamebuilding
+/plugin install gamebuilding@gamebuilding
+```
+
+The same from a shell:
+
+```
+claude plugin marketplace add AnEntrypoint/gamebuilding
+claude plugin install gamebuilding@gamebuilding
+```
+
+## Commands
+
+| Command | Focus |
 |---|---|
-| [Scope and teamwork](references/scope.md) | history, references, several agents |
-| [Review](references/review.md) | proof, comparison, diagnosis, hand-off |
-| [Gameplay](references/gameplay.md) | state cues, readability, multiplayer, test design |
-| [Interface](references/interface.md) | controls, loading, previews, background work |
-| [Look](references/look.md) | light, materials, image |
-| [Models](references/models.md) | geometry, mechanisms, topology, baking |
-| [Characters](references/characters.md) | form, face, hands, rigs, motion |
-| [Assets](references/assets.md) | generating, shrinking, swapping |
-| [Performance](references/performance.md) | finding and fixing frame cost |
-| [Spawn 7](references/spawn7.md) | the Spawn 7 engine |
-| [Bevy](references/bevy.md) | building games on AnEntrypoint Bevy |
+| `/gamebuilding:gamebuilding` | the whole request |
+| `/gamebuilding:superagent` | lead several agents |
+| `/gamebuilding:builder` | models, mechanisms, characters |
+| `/gamebuilding:beautify` | light, materials, image; add `audit` or `verify` |
+| `/gamebuilding:hotmesh` | route model work |
+| `/gamebuilding:create` | a new model from a description |
+| `/gamebuilding:optimize` | cheaper linked versions of models |
+| `/gamebuilding:remix` | total redesign of a model |
+| `/gamebuilding:remix-procedural` | redesign a procedural design |
 
-## Install
+## Other agents
+
+Clone the repository and point the agent at `SKILL.md`:
 
 ```
-git clone https://github.com/AnEntrypoint/gamebuilding ~/.claude/skills/gamebuilding
+git clone https://github.com/AnEntrypoint/gamebuilding
 ```
-
-For other agents, point them at `SKILL.md`.

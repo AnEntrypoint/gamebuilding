@@ -1,0 +1,8 @@
+{
+  "name": "gamebuilding",
+  "owner": { "name": "AnEntrypoint" },
+  "metadata": { "description": "One engine-neutral game-building skill with focus commands" },
+  "plugins": [
+    { "name": "gamebuilding", "source": "./" }
+  ]
+}

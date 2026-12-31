@@ -74,7 +74,7 @@ Read the exports in `web/spawn6/builtin/` and `docs/SPAWN_CAPABILITIES.md` for n
 
 ### The second folder format
 
-`world.yml`, one file per property (`schema`, `step`, `mesh`, WGSL `shader`) and things in YAML: typed synced memory and your own shaders, as in [Spawn 7](spawn7.md). Example `scripts/spawn/fixtures/small`; add `--library <folder>` to build it without a token. Its richer parts, physics among them, come from Spawn's library and need a Spawn token, so prefer the first format unless you need this control. There a thing is a number, the outermost loop over things decides whose device runs its lines, `+=` adds across players, and WGSL made from JavaScript must stay plain.
+`world.yml`, one file per property (`schema`, `step`, `mesh`, WGSL `shader`) and things in YAML: typed synced memory and your own shaders, as in [Spawn 7](spawn.md). Example `scripts/spawn/fixtures/small`; add `--library <folder>` to build it without a token. Its richer parts, physics among them, come from Spawn's library and need a Spawn token, so prefer the first format unless you need this control. There a thing is a number, the outermost loop over things decides whose device runs its lines, `+=` adds across players, and WGSL made from JavaScript must stay plain.
 
 ## Also in the stack, through Rust
 
