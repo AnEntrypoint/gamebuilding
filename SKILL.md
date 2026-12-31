@@ -1,6 +1,6 @@
 ---
 name: gamebuilding
-description: Build and improve games as an agent - scope a request, prove it by playing, and make it look, read and run well. Use when creating, changing or reviewing a game, its mechanics, models, characters, lighting, UI, assets or performance, including Spawn 7 games and Bevy conversions.
+description: Build and improve games as an agent - scope a request, prove it by playing, and make it look, read and run well. Use when creating, changing or reviewing a game, its mechanics, models, characters, lighting, UI, assets or performance, including Spawn 7 games and games on AnEntrypoint's Bevy setup.
 ---
 
 # Game building
@@ -76,4 +76,4 @@ Outcome by outcome: pass, fail or blocked, with expected, seen and evidence. Any
 | Generating, shrinking or swapping assets | [Assets](references/assets.md) |
 | Frame time and loading cost | [Performance](references/performance.md) |
 | Building on Spawn 7 | [Spawn 7](references/spawn7.md) |
-| Running a Spawn game on Bevy | [Bevy](references/bevy.md) |
+| Building on AnEntrypoint Bevy | [Bevy](references/bevy.md) |

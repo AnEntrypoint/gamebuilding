@@ -16,7 +16,7 @@ Start at **[SKILL.md](SKILL.md)**.
 | [Assets](references/assets.md) | generating, shrinking, swapping |
 | [Performance](references/performance.md) | finding and fixing frame cost |
 | [Spawn 7](references/spawn7.md) | the Spawn 7 engine |
-| [Bevy](references/bevy.md) | converting Spawn games to Bevy |
+| [Bevy](references/bevy.md) | building games on AnEntrypoint Bevy |
 
 ## Install
 
