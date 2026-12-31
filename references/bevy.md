@@ -1,34 +1,98 @@
 # AnEntrypoint Bevy guide
 
-**Bottom line: [AnEntrypoint/bevy](https://github.com/AnEntrypoint/bevy) has no starter, template or general game API. Make your own wasm crate that copies an existing one's manifest (patches included), keep rules in one plain deterministic state you tick yourself, use Bevy to draw it, prepare every pipeline before play, move long work off the frame, and measure in a real browser on a real GPU.**
+**Bottom line: to make a game on [AnEntrypoint/bevy](https://github.com/AnEntrypoint/bevy), write a folder of places, templates and `ctx` scripts and run one command. You get a browser site with Bevy drawing, avian physics, sound, UI, touch and wireweave multiplayer, with no Rust and no account. Start by copying `scripts/spawn6/fixtures/small`.**
 
-Stack: Bevy 0.20, avian 0.8, WebGPU in the browser, wireweave for peers. Read its `AGENTS.md` first. Its `README.md` still describes Lightyear and leafwing netcode that no manifest or source uses. Numbers below are that repository's own records, mostly desktop and laptop GPUs, not phones; treat them as evidence of direction, not promises.
+Checked by reading code, tests and CI. Numbers are the repository's own records, mostly desktop and laptop GPUs, not phones.
 
-## What is there
+## Start
 
-| Path | Holds | Reuse |
+Needs Node (CI uses 24), `tar`, network for the prebuilt engine and a WebGPU browser. Run from the checkout:
+
+```
+cp -r scripts/spawn6/fixtures/small ../mygame
+node scripts/spawn/convert.mjs ../mygame ../mygame-site --offline
+python3 -m http.server 8000 -d ../mygame-site
+```
+
+Open `http://localhost:8000`. The script is named for conversion but is the build command. CI builds this folder and two software-rendered browsers play it in one room (`spawn.yml`, `spawn-rooms.yml`): a yard, a walker, a crate, a lamp and a clock on screen.
+
+| Path | Holds |
+|---|---|
+| `.spawn/engine.yaml` | `semver: 6.0.0`, which selects this format |
+| `world.config.yaml` | player and camera templates, default place, inputs, UI script |
+| `templates/*.js` | reusable things: primitive, material, physics, behaviour, tags |
+| `places/<place>/config.yaml` | gravity, spawn point, sky, time of day, terrain |
+| `places/<place>/cells/x0z0.scene` | the things placed, with per-thing overrides and children |
+| `places/<place>/sim.js` | `tick(ctx)` at a `cadence`, for place rules |
+| `scripts/` | behaviours: `onSpawn`, `onInput`, `update`, `onArrive`, `onLeave`; UI returns HTML |
+| `mods/<name>/` | self-contained add-ons with inputs and attach rules |
+
+```js
+export function onInput(ctx, input) {
+  ctx.self.velocity.x = (input.axes.moveX ?? 0) * 5;
+  if (input.pressed.jump && ctx.self.grounded) ctx.self.velocity.y = 9;
+}
+```
+
+```yaml
+crate:
+  template: templates/crate.js#crate
+  feetPosition: {x: 2, y: 0, z: 0}
+```
+
+- **Read `CONVERSION.md` in the output every time.** Exit 0: built. Exit 2: something you used is missing and the site is incomplete. Exit 1: the command failed.
+- Publish: make the output its own repository, set Pages' source to GitHub Actions, push `main`; the workflow is generated. `--id` keeps saves and rooms stable without a git remote.
+- Check: `npm ci`, `node scripts/spawn-room-witness.cjs ../mygame-site ../shots --walks=keys`, then play it on two devices.
+- `--engine <dir>` uses your own engine build (`scripts/build-spawn.sh`; Rust, `wasm-bindgen` 0.2.129).
+
+## What you get
+
+| Area | In the runtime (`web/spawn6/`) |
+|---|---|
+| World | places and travel, `ctx.world/place/self/session` state, `spawn`, `destroy`, queries, events, timers, `sleep`, tweens |
+| Land | heightmap terrain, voxels, splines and roads, scatter and grass, tilemaps, water |
+| Physics (avian) | static, dynamic, character bodies; joints, ragdolls, raycasts, overlaps, jump and traverse checks, `createWorld` for a private world |
+| Look | primitives, `.glb` models with animation mixer, sprites, lights, sky and atmosphere, `three`/`tsl` node materials drawn by Bevy, particles and `fx`, post effects |
+| Sound | `vibe` patterns, sounds and music through Web Audio |
+| Play | cameras, actions and axes, pointer lock, touch controls, HTML HUD in a sandboxed frame, name tags, chat |
+| Helpers | `builtin/` `math vec3 easing noise tween spline path nav ballistics terrain voxels lighting env` |
+| Multiplayer | rooms and invites; the host runs shared behaviours and `sim.js`, your own player is predicted; join late |
+| Data | `ctx.sql` (SQLite in the host's browser), saves per browser, player trade; `llm:*` jobs only with a model built into the browser |
+| **Not there** | purchases, mail, image or video generation, moderation (passes all), lists of open rooms, the building editor |
+
+Read the exports in `web/spawn6/builtin/` and `docs/SPAWN_CAPABILITIES.md` for names. There "tested" means a test mentions the name, and some rows (TSL, noise, water, lighting, joints, ragdoll) only under Node: try each in a browser before building on it.
+
+### Use it well
+
+- Put shared rules in the host's behaviours and `sim.js`; keep feel (camera, effects, HUD) local.
+- `ctx.sleep()` anything idle, and set `sim.js` cadence as slow as the rule allows.
+- Scatter repeats instead of placing each; use mods for optional systems.
+- Ship your own `.glb`, pictures and sounds as files in the folder and name each by its exact path in a string; a `.glb` must hold its own data. `/cdn/` names come from Spawn's public store, and `--offline` without a cache gives flat stand-ins: never judge the look from those.
+- Test on an integrated GPU: eight converted games ran at 34 to 60 pictures a second on one, first picture after 1.2 to 13.6 s (`docs/SPAWN_SPEED.md`).
+
+### The second folder format
+
+`world.yml`, one file per property (`schema`, `step`, `mesh`, WGSL `shader`) and things in YAML: typed synced memory and your own shaders, as in [Spawn 7](spawn7.md). Example `scripts/spawn/fixtures/small`; add `--library <folder>` to build it without a token. Its richer parts, physics among them, come from Spawn's library and need a Spawn token, so prefer the first format unless you need this control. There a thing is a number, the outermost loop over things decides whose device runs its lines, `+=` adds across players, and WGSL made from JavaScript must stay plain.
+
+## Also in the stack, through Rust
+
+No plug-in point exists for a new Rust game, and nothing here has carried a second, unrelated one.
+
+| You want | Start from | State |
 |---|---|---|
-| `crates/engine` | 16 Hz lockstep strategy sim, `Engine` trait | rules for a MOBA-like game |
-| `crates/world` | deterministic living world: fire, sand, water, weather, breakage | as a library |
-| `crates/planet` | planet drawing and streaming plugins; features `physics`, `living` | world and look |
-| `src/shell`, `src/net`, `web/shell` | lobby, HUD, lockstep net, browser transport | MOBA-shaped |
-| `src/games/moba` | the worked game | example |
-| `wasm-game`, `wasm-viewer` | the game build and the planet page | copy their wiring |
-| `vendor/` | patched `bevy_render`, `bevy_core_pipeline`, `bevy_pbr`, `bevy_ui_render`, `bevy_winit`, `wgpu` | keep them |
+| Open living planet: sea and shore, weather, fire, digging, chopping, soft cloth and jelly, rooms | `crates/planet` + `crates/world`, wired as `wasm-viewer` | playable (`?play=1`) |
+| Large unit battles: paths, combat, abilities, items, fog, bots, draft, lobby, replays | `crates/engine`, `src/shell`, `wasm-game` | playable (MOBA) |
+| Deterministic fire, sand, water, breakage alone | `crates/world` | library |
 
-`crates/spawn` is not for new games.
+- **Own crate:** like `wasm-game`, with its own `[workspace]`. Copy its `[patch.crates-io]` lines (Bevy render crates and `wgpu` are patched in `vendor/`), feature list, exact `wasm-bindgen`, `js-sys`, `web-sys` pins, `rust-version` and `.cargo/config.toml` wasm flags. Write your own `[profile.release]`: `wasm-game` defines only `iterate`.
+- **Units game:** implement `Engine` (`crates/engine/src/seam.rs`): `tick`, `tick_number`, `hash`, `owner_of`, `view`, `units_of`, `bot_orders`; `Toy` in `src/net/room_tests.rs` is the smallest. The shell assumes heroes and 10 seats.
 
-## Start a game
+**Do not build on these:**
 
-No path below has been proven on a second, unrelated game.
+- Native `world <dir>` / `viewer <dir>` (`src/world.rs`, `src/script/`): no player input or audio; its `fx`, `vibe`, `tsl`, `postfx`, jobs and `sql` are stand-ins, its `createWorld` has no collisions and its `trade` rejects real trades.
+- `src/platform` and `src/worldfolder.rs` (editor, store, asset rules): tested, used by no game.
 
-- **Own game (usual):** a crate like `wasm-game` with its own `[workspace]`. Copy its `[patch.crates-io]` lines, Bevy feature list, exact `wasm-bindgen`, `js-sys`, `web-sys` pins, `rust-version`, and the wasm flags in `.cargo/config.toml`. The root `[patch]` does not reach a separate workspace. Write your own `[profile.release]` (fat LTO, one codegen unit): `wasm-game` defines only `iterate`, so its release uses Cargo defaults.
-- **Lockstep units game:** add `src/games/<name>/`; implement `Engine` (`crates/engine/src/seam.rs`): `tick(&[Order])`, `tick_number`, `hash`, `owner_of`, `view`, `units_of`, `bot_orders`. `Toy` in `src/net/room_tests.rs` is the smallest one. Wire `EngineHandle`, `EngineMaker` (resync needs it), `Net`, `Lobby`, `Incarnation`, `ShellPlugin` as `wasm-game/src/lib.rs` does.
-  - Limit: `Lobby`, `HudView`, order kinds, draft and packs assume heroes and 10 seats. Another genre replaces the shell and keeps `src/net` ideas.
-- **Planet world:** add the plugins of `crates/planet` as `wasm-viewer/src/lib.rs` does (`PlanetLodPlugin`, `PlanetSkyPlugin`, `WaterPlugin`, `PipelineBudgetPlugin` and so on). Plugin order and feature removal there are deliberate.
-- `docs/OSCRAFT_ON_BEVY_PLUGINS.md` is a design for one plugin per game, not code you can use.
-
-Build the smallest playable loop in this order: tick and hash, one drawn entity, input as orders, two peers agreeing, loading screen with all pipelines warm, then content.
+The sections below are for Rust work and for judging the runtime.
 
 ## Data and ECS
 
@@ -120,7 +184,9 @@ The largest hitches come from compiling during play.
 
 | Drawback | Avoid it by |
 |---|---|
-| No general API; the shell is MOBA-shaped | own the game layer; reuse seams, not screens |
+| The folder runtime is bounded by what it offers and what a browser allows | check `CONVERSION.md` early; go to Rust only for a real gap |
+| Peer to peer: a changed page can cheat | no prizes or money on the honour of a client |
+| No Rust plug-in API; the shell is MOBA-shaped | own the game layer; reuse seams, not screens |
 | Six vendored forks; a Bevy or wgpu upgrade means re-applying them | keep the patch lines in every manifest; do not use forked APIs in crates that build against registry copies |
 | WebGPU only for the planet; no storage or compute on WebGL2 | design a plain look for any WebGL2 build and keep its hashes equal |
 | Large download, long startup | packs, brotli, warm only what you use; slice plugin build (`wasm-viewer` `start()`) |
@@ -136,4 +202,4 @@ The largest hitches come from compiling during play.
 
 ## Gaps
 
-No starter; no second game on the seam; no phone performance record; non-MOBA netcode beyond the planet room is unbuilt; the planet inside the game was documented before it was first compiled; several recorded numbers predate later changes. Re-measure before relying on one.
+The commands above were read from CI and code, not run for this page. There is no author manual for the `ctx` format in the repository beyond examples and exports. No second Rust game on the seam; no phone performance record; the planet inside the game was documented before it was first compiled; `README.md` still lists Lightyear netcode and `server`/`client` commands that the program lacks, so `scripts/verify.sh` cannot pass as written; several recorded numbers predate later changes.
