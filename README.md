@@ -2,7 +2,25 @@
 
 One skill that teaches an AI agent to build better games on any engine: scope the request, prove it by playing, and make it look, read and run well.
 
-Start at **[SKILL.md](SKILL.md)**. Engine guides, read only when that engine is in use: **[Spawn](references/spawn.md)** and **[AnEntrypoint Bevy](references/bevy.md)**.
+**To learn it yourself,** read the pages below. **To give it to an agent,** [install the plugin](#install-in-claude-code) or point the agent at [SKILL.md](SKILL.md).
+
+## Learn
+
+Written for people. Each page stands alone, so start with the one you need.
+
+| Page | What you learn |
+|---|---|
+| [Scope and teamwork](references/scope.md) | turn a request into a testable list, recover history, share work between agents |
+| [Gameplay](references/gameplay.md) | cues, readability, mechanisms, multiplayer, test design |
+| [Interface](references/interface.md) | controls, menus, touch, loading, previews |
+| [Look](references/look.md) | light, shadow, materials, image, and 24 checks |
+| [Models](references/models.md) | geometry, mechanisms, collision, UVs, baking |
+| [Characters](references/characters.md) | form, face, hands, rigs, motion |
+| [Assets](references/assets.md) | make, shrink, redesign and swap models |
+| [Performance](references/performance.md) | find and fix frame cost |
+| [Review](references/review.md) | proof, comparison, diagnosis, hand-off |
+
+Engine guides: [Spawn](references/spawn.md) and [AnEntrypoint Bevy](references/bevy.md).
 
 ## Install in Claude Code
 
