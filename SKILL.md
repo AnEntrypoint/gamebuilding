@@ -1,6 +1,6 @@
 ---
 name: gamebuilding
-description: Build and improve games on any engine as an agent - scope a request, prove it by playing, and make it look, read and run well. Use when creating, fixing or reviewing a game, its mechanics, models, characters, assets, lighting, UI, multiplayer or performance, when leading several agents on one game, and for the focus commands gamebuilding, superagent, builder, beautify, hotmesh, create, optimize, remix and remix-procedural.
+description: Build and improve games on any engine as an agent - scope a request, prove it by playing, and make it look, read and run well. Use when creating, fixing or reviewing a game, its mechanics, models, characters, assets, lighting, UI, multiplayer or performance, when leading several agents on one game, and for the focus commands gamebuilding, superagent, builder, beautify, hotmesh, generator, create, optimize, remix and remix-procedural.
 ---
 
 # Game building
@@ -15,7 +15,7 @@ description: Build and improve games on any engine as an agent - scope a request
 | `gamebuilding` | the above, then the sections the request touches |
 | `superagent`: several agents | 6 Leading several agents |
 | `builder`: models, mechanisms, characters | 7 Builder |
-| `hotmesh` `create` `optimize` `remix` `remix-procedural` | 8 Model versions and swaps |
+| `hotmesh` `generator` `create` `optimize` `remix` `remix-procedural` | 8 Model versions and swaps |
 | `beautify`: light, materials, image | 9 Beautify |
 | mechanics, cues, multiplayer | 10 Gameplay |
 | HUD, menus, touch, loading | 11 Interface |
@@ -243,7 +243,7 @@ Judge the whole in the player view before close-ups. Then 8 directions plus top 
 
 **A new asset is a candidate until the stored bytes pass measured checks and you have seen it in the game. Keep the original; swap the look, not the object.**
 
-Route the request: new object is **create**; cheaper model is **optimize**; redesign of a chosen model is **remix**; a procedural design, or no generation allowed, is **remix-procedural**. Several jobs run in dependency order. No intent: offer these four.
+Route the request: a textured model from images is **generator**; a new object built from a description is **create**; cheaper model is **optimize**; redesign of a chosen model is **remix**; a procedural design, or no generation allowed, is **remix-procedural**. Several jobs run in dependency order. No intent: offer these five.
 
 ### Target and scope
 
@@ -264,6 +264,19 @@ Ask what to build if there is no description. State the cost of generation and w
 3. Look at it: identity, proportions, part count, readable at distance, material separation, artifacts. On a miss change a real input (proportion, viewpoint, reference), not the plea.
 4. Derive left, back and right. Screen for height 0.6 to 1.65 times the front and similar mean colour, then look that the four agree as one object.
 5. Build, rig characters on a standard skeleton, and compare with the approved views: open holes, real edge depth, no melted parts.
+
+### Generate
+
+Image-to-3D work carries one brief to a textured playable asset; it does not mean a fixed script can judge a new subject. Never substitute another engine when blocked, and keep generated models textured.
+
+1. Lock intended scale, functional front, attachment landmarks, allowed edits and camera distances. Save seed, inputs, graph, registration, high surface, float child, texture masters, original binding and metrics per asset. Isolate batches, reuse accepted stages and regenerate only the failing branch. No work from another subject's masks or assumed axes.
+2. Generate diffuse-first, not a painted lighting pass. Use independent image-to-image views derived from the same front, never chained edits, contact-sheet crops or mirrored views. Match pose, lens, scale, handed details and ground line; fill the frame without clipping. Reject shadows, islands, changed costume, repeated limbs and wrong angles. Compare raw single-view and multi-view results before optimizing. A separate tight high-resolution portrait supplies face colour only, never depth or a new head mesh.
+3. Prefer one registered master. Split matched exterior surfaces: dressed torso and legs together, detachable head, hands and boots. Reuse one approved hand or boot reflected only if symmetric, fixing winding, normals, UVs and cuff registration; preserve asymmetric details. Inspect joints for gaps, overlaps, holes and doubles. Separate wearable interiors only when required and validated. Props follow function and moving joints, not humanoid quotas.
+4. Quantize before cutting valuable triangles. Compare QEM and remesh variants from float parents. Protect silhouettes, open boundaries, extrema, features and joints; restore shared-edge detail against the aligned original within a measured limit, never from portrait brightness. Preserve eyelids, lips, nose profile, fingers and grip. Reduce hands from the dense source, not from a subdivided decimated fist. Fair only accidental ridges before baking; share smooth normals across physical positions at UV splits without rounding intentional creases.
+5. Start from the original generated albedo, restore and downscale, then filter down; no generative atlas redraw. Register the portrait at native detail after upscaling and restrict transfer to visible surfaces. Separate pigment from illumination before delivery: remove directional shading and highlights, preserve skin tone, eyes, lips and markings. Matte nonmetallic skin by default; assign material zones by colour and position, never hue alone; isolate real metal. Bake geometry occlusion, roughness and metal into linear maps; colour is sRGB. Inspect maps individually, then under raking light and opposing light angles. No paid edit or substitute model unless requested.
+6. One byte cap per complete playable asset (for example 600000 bytes decimal, including embedded maps, GLB overhead, skeleton, weights and clips). Count shared files once and report optional LOD costs separately. Fit the cap by trimming padding and redundant channels, reducing unseen detail, sweeping map quality and size separately, and fitting the largest colour map last. Reject blocking, lost landmarks or deformed joints even under the cap. Choose the smallest symmetric surface error among visually sound candidates; if none fits, keep the last good binding and report the exact tradeoff.
+7. Texture readiness gate before judging detail: fix binding, view, light and distance; move close enough to see a known fine feature; keep still, take an early frame and repeat after streaming settles; discard incomplete frames; require two stable later frames showing the expected detail. If residency is uncertain, say so; never credit late-loaded detail to an edit or rebake on first-load softness alone.
+8. Final gate on the assembled export: hold the camera and reverse the light on the same export; inspect eyes, lips, nostrils, under-chin, neck ring, hairline, jewellery, shoulders, cuffs, hands, boots, seams, tails and back; check whole and isolated parts, mip transitions at play distance, and the in-game binding, placement and controls. Fix at the earliest failing stage and report residual defects and tradeoffs, never a silent sign-off.
 
 ### Optimize
 

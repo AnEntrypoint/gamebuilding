@@ -2,7 +2,7 @@
 
 **Bottom line: a Spawn 7 game is typed, synced fields on things, plus JavaScript and WGSL on a WebGPU canvas. No DOM, WebGL, `navigator.gpu` or 2D context on that canvas. Decide for every line whether it is the world's or one player's, prove changes by playing, and read `spawn ref` before using an API.**
 
-Read with [the skill](../SKILL.md). Checked against the manual on 2026-12-31; where they differ, `spawn ref` wins. **[seen]** = observed in a game, not in the manual. **[unconfirmed]** = not verified. Numbers not from the manual are unmeasured starting points. The code samples are shapes to adapt: run `spawn preview --check` on yours.
+Read with [the skill](../SKILL.md). Checked against the manual on 2027-01-01; where they differ, `spawn ref` wins. **[seen]** = observed in a game, not in the manual. **[unconfirmed]** = not verified. Numbers not from the manual are unmeasured starting points. The code samples are shapes to adapt: run `spawn preview --check` on yours.
 
 ## Find your part
 
@@ -22,7 +22,7 @@ Read with [the skill](../SKILL.md). Checked against the manual on 2026-12-31; wh
 ## Start
 
 - Client: `bun add -g https://www.spawn.co/agent/spawnco-client.tgz`, then `spawn login`. Never print the token.
-- Read the clone's `AGENTS.md`. Run `spawn connect` once a session (the person can talk to you in the game) and `spawn doing "<task>"` on each new task.
+- Read the clone's `AGENTS.md` and the platform-generated `architecture.txt` (roots, shared files, ownership, flows, behaviour families, probable orphans, migration notes); the clone's `CLAUDE.md` points at `AGENTS.md`. Run `spawn connect` once a session (the person can talk to you in the game) and `spawn doing "<task>"` on each new task.
 - `spawn ref ls`, `spawn ref read <topic>`, `spawn ref grep -F <name>`. Read `properties who-runs-a-line globals input` first, then what the task needs (`modeling boxes drawing sound physics screens server assets`).
 - `spawn todos list` (`--done` for finished ones) reads the world's notes, which are the queue. Read the whole queue, attempted items included, and reuse existing note ids. Pin a moving part with its pose, a performance note at the player's expensive view.
 - `spawn starter board | studio | flat | empty | meadow` (2D saved board, orbit a model, shared 2D, custom view, walkable 3D) replaces only an unedited starter.
@@ -226,7 +226,9 @@ crate:
 - `physics/joint: { kind, a, b }` with kind `ball hinge fixed rope spring wheel slider`, plus `axis min max speed force`. `contacts` from `lib/physics` gives new touches; `raycast(origin, direction, far, ignore)` from `lib/ray`; `inside(place)` finds what is in a zone. Damage, weapons and triggers are your code. A door turns about its edge, not its middle. `motion/move` stops at solids.
 - Sound: `lib/sound` in tools, `sound(name, where, {gain, rate, loop, group})`; one music at a time; only samples take `rate`. Put sounds on things: with `lib/sdf`, walls and rooms shape them. Name a sound by what a microphone hears: "low", "warm", "soft" or "hum" cost highs and can be silent on a phone.
 - Particles: `fx/effects.js` exporting `effects`, or `import {flame,dustpuffBurst} from "lib/fx/particles"`, then `fx/emit: {kind: flame}` on a thing with `at`.
-- Terrain `lib/land` with `land/ground.js`; water `lib/water` with `water/body: {}`; also `lib/geometry`.
+- Terrain `lib/land` with `land/ground.js`; water `lib/water` with `water/body: {}`.
+- `lib/land`: `column(x,z)`, `land(x,y,z,column,cell,space)` (metres into solid, negative in air), `voxel`, `top`, `lies`, `landLies(c)` for per-pixel cost, `where`, `across`, `moves`, `matter`, `dye`, `surfaces`, `chunkSize` (finest cells are `chunkSize/8`), `lodBias`, `props(m,lod,chunk)`, `textures`/`shader` from `lib/land/meadow` (`meadow(dye)`, `grass(g,stem)`, `daisy(g,stem,petal,heart)`).
+- `lib/geometry` in tools, `geometry/scatter.js`: `export const scatter = { name: { mesh, spacing, where, size, hue, light, align, sway, period, passable } }`. `mesh` is a builder, a model, `[file,size,thing]` or a list; `spacing` is in metres; `where(x,y,z,up,lies,deep,space)` returns 0–1 or `{ density, size, hue, light, rotation, mesh, y }`; `sway` is of height; `passable` lets leaves and stems through unless said otherwise. A `geometry/far: "name"` thing can draw a far mesh; `geometryGround(color, at)` draws ground.
 - Many movers: `T = struct({...})`, `T.list(n)`, `+=` on vector row fields.
 
 ## Light
@@ -244,9 +246,10 @@ porch:
 ```
 
 - White sun 1 fully lights a facing matte surface; a small lamp is similar at 1 m; dusk is 0 to 14 degrees; only values over white glow.
-- `light/sun: { intensity, angle }`, one sun. `light/lamp: { intensity, range, angle, castShadow, steady }`: angle a full cone in radians along local -z, 0 for omni; size an area light to its window or strip; flicker per lamp in `step`, `steady` is the base for bounce; `castShadow: false` for fill.
+- `light/sun: { intensity, angle }`, one sun. `light/lamp: { intensity, range, angle, castShadow, steady }`: angle a full cone in radians along local -z, 0 for omni; size an area light to its window or strip; flicker per lamp in `step`, `steady` is the base for bounce; `castShadow: false` for fill. `light/flat: true` gives 2D light and shadows.
+- `lib/light/now`: set `dear.benchmark = Infinity` for full light on weak GPUs.
 - `fn sky` draws the backdrop, `fn environment` lights matte paint and reflects in metal (roofs dim it; write windows there).
-- Return `Lit(color, at, normal, roughness, metalness, emissive)` from `fragment` so it takes light, shadow and fog; a raw `vec4f` colour is unlit. `Lit.emissive` lights nearby. A lit return writes no custom depth **[unconfirmed]**. Also `specular(at,n,roughness,f0)`, `reflection()` for mirrors, `sunlight`, `lamplight`, `ambient`.
+- Return `Lit(color, at, normal, roughness, metalness, emissive)` from `fragment` so it takes light, shadow and fog; a raw `vec4f` colour is unlit. `Lit.emissive` lights nearby. A lit return writes no custom depth **[unconfirmed]**. End `lit` with `fogged(lit, at)` or hide with `hidden(at)` where needed. Also `specular(at,n,roughness,f0)`, `reflection()` for mirrors, `sunlight`, `lamplight`, `ambient`, `fn environment` (feeds ambient and specular), `fn lamp(l: Lamp)`, `lampThing(l)`, `sunReach(at)`, `lightAt(at)`, `sunDirection()`, `sunColor()`, `sdfSeen(at,way)`.
 - `lib/fog` (`fn fog(at)` rgb and loss per metre: 0.0001 haze, 0.1 cloud), `lib/atmosphere`, `lib/clouds`, `lib/sky`, `lib/light/shaft` `lightShaft(at,a,b,radius)`, `lib/tone` with `fn tonemap(color)`, `exposure`, `eyeSeconds`, `bloom`, `post`; `lib/tone/filmic` `aces(light)`; no tone curve inside `lit`.
 - Lock exposure for a comparison by returning a constant from `fn exposure(luminance)`, then remove it.
 - Use built-in materials before custom shaders; share any shader you need. Shader hooks: `vertex`, `fragment`, `keep`, `post`, `overlay`, `fn sky`, `fn environment`; passes via `export const passes`. WGSL names are shared across shader strings except per-part entries. `${fn}` puts a JS function into WGSL; read fields as `property_field(k)`. Keep derivatives in uniform control flow and take UV gradients before wrapping.
@@ -290,9 +293,9 @@ The wrong sign, proof and stand-in for each are in section 9 of [the skill](../S
 
 ## Performance
 
-- Measure with the F3 GPU panel (pass ms) and `spawn here --devices` (real devices: fps, longest wait, start-up stages, thrown errors). F3 is view evidence; a portrait preview proves framing only.
-- Scale cosmetic counts, shader steps and cosmetic physics by `camera.detail` / `detail`; area counts by detail squared; cosmetics are 0 at 0.25 and below. `export const detailRange = [least, most]`. Never scale base visuals, hit tests, controls or rules.
-- Instance repeats, give `mesh` a `lod`, set `bounds`. Heavy pure work: `await f(inputs)` in an async step, or a Worker. Rebuild HUD on `changed` and `gone`.
+- Measure with the F3 GPU panel (pass ms), `spawn here --devices` (real devices: fps, longest wait, start-up stages, thrown errors) and `spawn player f3 <player>` on the controlling device. F3 is view evidence; a portrait preview proves framing only. `gpu.benchmark` (WGSL `gpuBenchmark`) is a yardstick in ms per 1M pixels × 16 steps (about 5 on a Galaxy A51); NaN or ≤0 unknown.
+- Scale cosmetic counts, shader steps and cosmetic physics by `camera.detail` / `detail`; area counts by detail squared; cosmetics are 0 at 0.25 and below. `export const detailRange = [least, most]` with `0 < least ≤ 1 ≤ most` (adaptive draws default `[0.25, 1]`; `least 1` cuts the last detail level). Never scale base visuals, hit tests, controls or rules.
+- Scatter density and per-cell `mesh` choice belong in `where`; use `geometry/far` for distant stand-ins and `lod`/`lodBias` rather than paying near detail far away. Instance repeats, give `mesh` a `lod`, set `bounds`. Heavy pure work: `await f(inputs)` in an async step, or a Worker. Rebuild HUD on `changed` and `gone`.
 - Phones are the limit: texture memory, `gpu.limits` (textures per stage, storage bindings **[seen]**), garbage pauses; `page.lowMemory` and `room.rejoin()` for long sessions. Check `gpu.features`, `import()` that path, keep a fallback.
 
 ## Test and ship

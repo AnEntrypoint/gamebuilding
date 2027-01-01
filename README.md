@@ -27,6 +27,7 @@ claude plugin install gamebuilding@gamebuilding
 | `/gamebuilding:builder` | models, mechanisms, characters |
 | `/gamebuilding:beautify` | light, materials, image; add `audit` or `verify` |
 | `/gamebuilding:hotmesh` | route model work |
+| `/gamebuilding:generator` | textured models from images to a byte budget |
 | `/gamebuilding:create` | a new model from a description |
 | `/gamebuilding:optimize` | cheaper linked versions of models |
 | `/gamebuilding:remix` | total redesign of a model |
