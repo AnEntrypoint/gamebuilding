@@ -6,7 +6,7 @@ One skill that teaches an AI agent to build better games on any engine: scope th
 
 ## Watch
 
-[![Six short videos: from a request to a played game, clear cues, building from the job, making it look right, finding what is slow, and handing it to an agent](videos/01-from-request-to-played.jpg)](videos.md)
+[![Six short videos: from a request to a played game, clear cues, building from the job, making it look right, finding what is slow, and handing it to an agent](videos/01-from-request-to-played.jpg)](https://anentrypoint.github.io/gamebuilding/videos.html)
 
 Six narrated videos of about a minute and a half: [from a request to a played game](videos.md#1-from-a-request-to-a-played-game), [one state, clear cues](videos.md#2-one-state-clear-cues), [build it from the job](videos.md#3-build-it-from-the-job), [make it look right, in order](videos.md#4-make-it-look-right-in-order), [find what makes it slow](videos.md#5-find-what-makes-it-slow), [hand it to an agent](videos.md#6-hand-it-to-an-agent).
 
