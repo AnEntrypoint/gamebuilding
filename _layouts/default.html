@@ -29,6 +29,7 @@ pre code{padding:0}
 table{border-collapse:collapse;display:block;overflow-x:auto;font-size:15px}
 th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 hr{border:0;border-top:1px solid var(--line);margin:2.5em 0 1em}
+main img{max-width:100%;height:auto;border-radius:8px}
 video{width:100%;height:auto;aspect-ratio:16/9;background:#101426;border-radius:6px}
 @media (max-width:760px){.wrap{flex-direction:column;gap:20px;padding:16px}nav{flex:none;display:flex;flex-wrap:wrap;gap:0 10px;border-bottom:1px solid var(--line);padding-bottom:10px}nav a{margin:0;padding:6px 4px}nav b{flex-basis:100%;margin:6px 0 0}main{max-width:100%;overflow-wrap:break-word}}
 </style>
@@ -38,6 +39,7 @@ video{width:100%;height:auto;aspect-ratio:16/9;background:#101426;border-radius:
 <nav aria-label="Pages">
 {% assign groups = "Learn|scope:Scope and teamwork,gameplay:Gameplay,interface:Interface,look:Look,models:Models,characters:Characters,assets:Assets,performance:Performance,review:Review;Engines|spawn:Spawn,bevy:AnEntrypoint Bevy" | split: ";" -%}
 <a href="{{ '/' | relative_url }}"{% if home %} aria-current="page"{% endif %}>gamebuilding</a>
+<a href="{{ '/videos.html' | relative_url }}"{% if file == "videos" %} aria-current="page"{% endif %}>Videos</a>
 <a href="{{ '/SKILL.html' | relative_url }}"{% if file == "SKILL" %} aria-current="page"{% endif %}>The skill</a>
 {% for g in groups %}{% assign h = g | split: "|" %}<b>{{ h[0] }}</b>
 {% assign items = h[1] | split: "," %}{% for it in items %}{% assign p = it | split: ":" %}<a href="{{ '/references/' | append: p[0] | append: '.html' | relative_url }}"{% if file == p[0] %} aria-current="page"{% endif %}>{{ p[1] }}</a>

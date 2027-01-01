@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.418
+This gate looks open. The player walks in, and stops.
+
+00:00:03.638 --> 00:00:06.190
+That is a bug, even if nobody reports it.
+
+00:00:07.150 --> 00:00:10.508
+One state should drive everything: what you see, what you hear,
+
+00:00:10.508 --> 00:00:13.652
+what the prompt says, what you may do, and what blocks you.
+
+00:00:14.817 --> 00:00:18.626
+Here the lamp turns green on a timer, but the gate is still moving.
+
+00:00:18.846 --> 00:00:21.604
+For half a second the game says go, and means no.
+
+00:00:21.824 --> 00:00:23.594
+Two clocks always drift apart.
+
+00:00:24.450 --> 00:00:28.085
+So tie the lamp, the sound and the collision to the gate itself.
+
+00:00:28.305 --> 00:00:29.390
+Ready means ready.
+
+00:00:30.850 --> 00:00:35.511
+And do not say it with colour alone. In greyscale, these two lamps look the same.
+
+00:00:35.731 --> 00:00:37.862
+Add a shape, a position, or a movement.
+
+00:00:38.917 --> 00:00:42.221
+Test the moments in between, because that is where things break.
+
+00:00:42.441 --> 00:00:46.956
+Interrupt it. Reverse it. Hold the button through the change. Walk in sideways.
+
+00:00:48.017 --> 00:00:52.469
+With two players, decide what is shared. The gate is one gate, for everyone.
+
+00:00:52.689 --> 00:00:55.124
+The prompt belongs to the one who is standing there.
+
+00:00:55.344 --> 00:01:00.113
+Someone who joins late sees the gate as it is now, with no old sounds replayed.
+
+00:01:00.950 --> 00:01:04.195
+On a phone, make buttons at least forty eight pixels, near the
+
+00:01:04.195 --> 00:01:07.178
+thumbs, and leave the middle of the screen to the player.
+
+00:01:08.117 --> 00:01:10.908
+Ask this of every cue: does a new player know what
+
+00:01:10.908 --> 00:01:13.364
+it is, what to do, and when, without a hint?
+
+00:01:13.584 --> 00:01:16.317
+The gameplay and interface pages go further.

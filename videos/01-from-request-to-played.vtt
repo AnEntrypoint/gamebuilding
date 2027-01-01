@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.429
+A game request usually arrives as one loose sentence.
+
+00:00:03.649 --> 00:00:06.061
+Like this one: make the old lift feel better.
+
+00:00:06.717 --> 00:00:10.395
+Before you build, picture the moment as the player, in the present tense.
+
+00:00:10.615 --> 00:00:14.054
+I see the yellow catch turn away. I step through without snagging.
+
+00:00:14.274 --> 00:00:16.485
+And if I miss the lift, I can call it back.
+
+00:00:17.383 --> 00:00:19.117
+You can test every part of that.
+
+00:00:19.337 --> 00:00:21.304
+You cannot test: a weathered lift.
+
+00:00:22.217 --> 00:00:26.724
+Sort the request into four piles: keep, change, free to choose, and unknown.
+
+00:00:26.944 --> 00:00:28.630
+A guess is not a requirement.
+
+00:00:29.517 --> 00:00:32.887
+Then write one line for each outcome, so a test can fail it.
+
+00:00:33.107 --> 00:00:35.896
+If the request says all the doors, list every door.
+
+00:00:36.783 --> 00:00:39.841
+Run the test before you change anything. It should fail.
+
+00:00:40.061 --> 00:00:42.290
+A check you never saw fail proves nothing.
+
+00:00:43.183 --> 00:00:44.372
+Now find the cause.
+
+00:00:44.592 --> 00:00:48.050
+The gate is folded, but its handle still sticks out into the way.
+
+00:00:48.270 --> 00:00:50.894
+Fix that one thing, and run the same test again.
+
+00:00:52.850 --> 00:00:54.474
+Then play it like a new player.
+
+00:00:54.694 --> 00:00:57.779
+The normal path first. Then fail, cancel, retry,
+
+00:00:57.779 --> 00:01:00.286
+reload, come back later, and use touch.
+
+00:01:01.450 --> 00:01:02.859
+Compiled is not played.
+
+00:01:03.917 --> 00:01:07.539
+Last, report only what you saw. Not: everything is fixed.
+
+00:01:07.759 --> 00:01:10.978
+Say: the front roller stayed in place for a full cycle,
+
+00:01:10.978 --> 00:01:13.788
+seen from the left. The rear is not checked yet.
+
+00:01:14.683 --> 00:01:16.779
+Scope, fail, fix, play, report.
+
+00:01:16.999 --> 00:01:20.006
+The scope and review pages have the full checklists.

@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.919
+Before you model a thing, ask what job it does.
+
+00:00:03.139 --> 00:00:05.447
+Where do hands go? What carries the weight?
+
+00:00:05.447 --> 00:00:07.807
+Where does the closed part go when it opens?
+
+00:00:08.650 --> 00:00:11.355
+Take this gate. The opening is two metres forty.
+
+00:00:11.575 --> 00:00:15.846
+Each folded side takes thirty two centimetres, and a handle sticks out six.
+
+00:00:16.066 --> 00:00:19.551
+That leaves one metre seventy. The job needs one metre
+
+00:00:19.551 --> 00:00:23.037
+eighty. So it fails, before you model a single detail.
+
+00:00:24.083 --> 00:00:27.370
+Never shrink the collision to rescue it. Change the design.
+
+00:00:28.417 --> 00:00:31.287
+Block it first, in real metres, with plain shapes.
+
+00:00:31.507 --> 00:00:35.221
+Check the outline from the game camera, at the size the player will
+
+00:00:35.221 --> 00:00:38.824
+see. If it only reads with paint on it, the big shapes are wrong.
+
+00:00:39.683 --> 00:00:44.581
+Rigid parts keep their size. When a folding lattice gets narrower, it gets taller.
+
+00:00:45.617 --> 00:00:48.580
+Put each part’s origin on the pin it turns around.
+
+00:00:48.800 --> 00:00:53.397
+And build collision from a few simple blocks, never one block across an opening.
+
+00:00:54.350 --> 00:00:58.466
+Characters follow the same order: shape, joints, weights, then motion.
+
+00:00:58.686 --> 00:01:03.479
+And lock a planted foot until it lifts. A sliding foot gives the whole thing away.
+
+00:01:04.417 --> 00:01:07.957
+Then turn it slowly under one light, and look for what gives it away.
+
+00:01:08.177 --> 00:01:11.735
+The models and characters pages have the numbers and the traps.

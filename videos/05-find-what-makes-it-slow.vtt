@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.788
+At sixty frames a second, each frame has sixteen point seven milliseconds.
+
+00:00:05.008 --> 00:00:06.825
+Miss that, and the player feels it.
+
+00:00:07.883 --> 00:00:10.881
+Do not trust a single number. Walk the same route,
+
+00:00:10.881 --> 00:00:13.339
+with the same camera, on the same device.
+
+00:00:13.559 --> 00:00:16.338
+Take at least three runs, of sixty frames or more.
+
+00:00:17.283 --> 00:00:21.049
+These two runs have the same average. But only one of them stutters.
+
+00:00:21.269 --> 00:00:25.010
+So report the middle frame, the slowest five percent, and the worst.
+
+00:00:26.250 --> 00:00:29.106
+Now read the symptom. It freezes once, the first
+
+00:00:29.106 --> 00:00:32.022
+time you see something: that thing was not ready.
+
+00:00:32.242 --> 00:00:36.179
+It is slow only when you walk: detail is being swapped or rebuilt.
+
+00:00:36.399 --> 00:00:39.166
+It is slow in mist or behind glass: the same
+
+00:00:39.166 --> 00:00:41.744
+pixels are being painted again and again.
+
+00:00:42.683 --> 00:00:47.173
+Prove it by taking away. Switch one thing off, in a copy, and measure again.
+
+00:00:47.393 --> 00:00:51.441
+If the time comes back, you found it. If nobody misses it, leave it off.
+
+00:00:52.483 --> 00:00:54.956
+Then match the fix to the limit. Too many
+
+00:00:54.956 --> 00:00:57.731
+triangles: simplify, and draw copies together.
+
+00:00:57.951 --> 00:01:02.211
+Too many pixels: use fewer layers. Too much thinking: do it less often.
+
+00:01:03.250 --> 00:01:07.164
+Fewer triangles is not a faster game. Neither is a smaller file.
+
+00:01:07.384 --> 00:01:10.264
+Those are separate claims, so report the one you measured.
+
+00:01:11.317 --> 00:01:15.974
+When a phone struggles, cut far detail, spare shadows and decoration first.
+
+00:01:16.194 --> 00:01:17.967
+Never cut what warns the player.
+
+00:01:19.017 --> 00:01:22.194
+Measure, take away, fix, and measure the same way again.
+
+00:01:22.414 --> 00:01:25.804
+The performance page has the symptom table and the budgets.
